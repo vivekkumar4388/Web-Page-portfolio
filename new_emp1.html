@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Directorate of Employment & Training</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<!-- Swiper -->
+<link href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" rel="stylesheet">
+
+<style>
+/* ===== Government Color Theme ===== */
+:root {
+  --gov-blue: #0b3c5d;
+  --gov-light: #f4f7fb;
+}
+
+.skip-main {
+  font-size: 12px;
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.skip-main i {
+  font-size: 12px;
+}
+
+.skip-main:hover {
+  color: #fd7e14; /* orange on hover */
+  text-decoration: underline;
+}
+
+/* ===== Sticky Header ===== */
+.navbar {
+  background: var(--gov-blue);
+}
+.navbar-brand {
+  font-weight: bold;
+}
+.nav-link {
+  color: #fff !important;
+}
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Slider ===== */
+
+
+/* ===== Overlay Boxes ===== */
+.overlay-section {
+  margin-top: -120px;
+  z-index: 10;
+  position: relative;
+}
+.portal-box {
+  background: #fff;
+  border-radius: 8px;
+  height: 210px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+.portal-box i {
+  font-size: 36px;
+  color: var(--gov-blue);
+  margin-bottom: 10px;
+}
+
+/* ===== Section ===== */
+.section {
+  padding: 50px 0;
+  background: var(--gov-light);
+}
+.section-title {
+  color: var(--gov-blue);
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+/* ===== Jobs Scroll ===== */
+.job-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+}
+.job-card {
+  min-width: 260px;
+  background: #fff;
+  padding: 15px;
+  border-left: 4px solid var(--gov-blue);
+}
+/* Rounded Parallelogram Button */
+.para-btn {
+  display: inline-block;
+  background: #198754;           /* Govt green */
+  color: #fff;
+  padding: 6px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+
+  transform: skew(-15deg);
+  border-radius: 6px;            /* 👈 Rounded corners */
+  margin: 0 4px;
+}
+
+/* Keep text straight */
+.para-btn span {
+  display: inline-block;
+  transform: skew(15deg);
+}
+
+/* Divider */
+.v-divider {
+  display: inline-block;
+  width: 1px;
+  height: 18px;
+  background: #6c757d;
+  vertical-align: middle;
+}
+
+/* Hover */
+.para-btn:hover {
+  background: #146c43;
+  color: #fff;
+}
+
+.swiper {
+  height:520px;
+ 
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 100%px;     /* fixed height */
+  object-fit: contain; /* fit entire image without cutting */
+  display: block;     /* remove inline spacing issues */
+   
+  
+}
+
+.feature-list {
+  padding: 0 10px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #dee2e6;
+}
+
+.feature-item:last-child {
+  border-bottom: none;
+}
+
+.feature-item i {
+  color: #0b3c5d;
+  font-size: 14px;
+  min-width: 18px;
+}
+
+.portal-box:hover {
+  transform: translateY(-4px);
+  transition: 0.3s ease;
+}
+
+/* Card base */
+.portal-box {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover elevation */
+.portal-box:hover {
+  transform: translateY(-8px);
+}
+
+/* Feature text */
+.feature-item {
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+/* Underline animation */
+.feature-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.4s ease;
+}
+
+/* On hover underline full */
+.portal-box:hover .feature-item::after {
+  width: 100%;
+}
+
+/* Icon spacing */
+.feature-item i {
+  margin-right: 8px;
+  min-width: 18px;
+}
+
+/* Smooth text change */
+.portal-box * {
+  transition: color 0.3s ease;
+}
+
+.job-card {
+  min-width: 260px;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  transition: 0.3s ease;
+}
+
+.job-card:hover {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transform: translateY(-4px);
+}
+
+.job-title {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.job-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #6c757d;
+  margin-bottom: 4px;
+}
+
+.job-meta i {
+  margin-right: 4px;
+}
+
+.job-footer {
+  margin-top: 6px;
+  font-weight: 600;
+  color: #198754;
+}
+
+.salary i {
+  margin-right: 4px;
+}
+
+
+.job-scroll-wrapper {
+  overflow: hidden;
+  width: 100%;
+  background: #f8f9fa;
+  padding: 10px 0;
+}
+
+.job-scroll-track {
+  display: flex;
+  gap: 15px;
+  animation: scrollJobs 30s linear infinite;
+}
+
+/* Pause on hover */
+.job-scroll-wrapper:hover .job-scroll-track {
+  animation-play-state: paused;
+}
+
+/* Animation */
+@keyframes scrollJobs {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Job Card */
+.job-card {
+  min-width: 260px;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.job-title {
+  font-size: 14px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.job-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #6c757d;
+  margin-bottom: 4px;
+}
+
+.job-footer {
+  margin-top: 6px;
+  font-weight: 600;
+  color: #198754;
+}
+.job-carousel {
+  overflow: hidden;
+  width: 100%;
+  background: #f8f9fa;
+  padding: 12px 0;
+}
+
+.job-track {
+  display: flex;
+  gap: 15px;
+  width: max-content;
+  animation: moveLeft 35s linear infinite;
+}
+
+/* Pause on hover */
+.job-carousel:hover .job-track {
+  animation-play-state: paused;
+}
+.job-card, .candidate-card {
+  width: 300px;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  flex-shrink: 0; /* keep width fixed in scroll */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.job-title, .candidate-name {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.job-meta, .candidate-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #6c757d;
+  font-size: 13px;
+}
+
+.job-card {
+  width: 300px;           /* 3 cards fit nicely */
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.job-title {
+  font-size: 14px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.job-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #6c757d;
+  margin-bottom: 4px;
+}
+
+.salary {
+  margin-top: 6px;
+  font-weight: 600;
+  color: #198754;
+}
+
+/* Smooth infinite movement */
+@keyframes moveLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* Nav tab base style */
+.nav-tabs .nav-link {
+  color: #000 !important;          /* Black text */
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+/* Active tab */
+.nav-tabs .nav-link.active {
+  color: #000 !important;
+  background-color: #f8f9fa;
+  border-bottom: 3px solid #0d6efd;
+}
+
+/* Hover effect */
+.nav-tabs .nav-link:hover {
+  transform: scale(1.08);          /* Enlarge on hover */
+  color: #000 !important;
+}
+
+.flip-counter {
+  perspective: 1000px;
+  height: 180px; /* adjust height */
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-counter:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%;
+  height: 400px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.flip-front {
+  background-color: #00000080; /* fallback */
+}
+
+.flip-back {
+  background-color: #0d6efd80; /* fallback */
+  transform: rotateY(180deg);
+  font-size: 2rem;
+}
+
+.flip-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  filter: brightness(0.6); /* dark overlay for text visibility */
+  z-index: 0;
+}
+
+.flip-front .counter-label,
+.flip-back .counter-number {
+  position: relative;
+  z-index: 1;
+  font-size: 1.2rem;
+}
+
+
+.job-fair-listing {
+  height: 400px; /* Adjust as needed */
+  overflow: hidden;
+  position: relative;
+}
+
+.job-fair-scroll-wrapper {
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.job-fair-list {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  bottom: -100%; /* start from bottom */
+  animation: scrollJobFair 20s linear infinite;
+}
+
+.job-fair-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px dotted #ccc;
+  font-size: 0.9rem;
+}
+
+/* Pause animation on hover */
+.job-fair-list-wrapper:hover .job-fair-list,
+.job-fair-list:hover {
+  animation-play-state: paused;
+}
+
+
+  #map { height: 400px; width: 60%; border-radius: 8px; }
+  .district-popup { font-weight: bold; font-size: 14px; }
+
+
+.site-title {
+  font-size: 3.2rem; 
+  font-weight: 700;
+  margin-bottom: 0.25rem; 
+}
+
+.site-subtitle {
+  font-size: 1.3rem; 
+  line-height: 1.2;
+  color: #6c757d;
+  margin: 0;
+}
+
+.feedback-wrapper {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+.top-header {
+  background:#0b3c5d; 
+  color: #ffffff;
+  font-size: 13px;
+  padding: 6px 0;
+}
+
+.top-left {
+  font-weight: 500;
+}
+
+.top-right span {
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.top-right span:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+/* Font Controls */
+.font-controls span {
+  font-weight: 700;
+}
+
+/* Language */
+.lang-switch span {
+  font-weight: 500;
+}
+
+
+@keyframes scrollJobFair {
+  0% { bottom: -100%; }
+  100% { bottom: 100%; }
+}
+
+@keyframes scrollJobFair {
+  0% { bottom: -100%; }
+  100% { bottom: 100%; }
+}
+
+@media (min-width: 992px) {
+  .navbar .dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+}
+
+
+.social-links {
+  text-align: center; /* center the icons */
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;         /* circle size */
+  height: 35px;
+  border-radius: 50%;  /* round shape */
+  background-color: #46423b; /* default background */
+  color: #fff;         /* icon color */
+  font-size: 24px;     /* icon size */
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.social-icon:hover {
+  background-color: orange; /* hover background */
+  color: #fff;              /* icon color on hover */
+  transform: scale(1.1);    /* zoom effect */
+}
+
+.social-icon i {
+  line-height: 1;
+}
+
+.cusql {
+    list-style: none; 
+    padding-left: 0;  
+}
+
+.cusql li {
+    margin-bottom: 5px; /* optional spacing between links */
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== Header ===== -->
+<!-- ===== TOP HEADER ===== -->
+<div class="container-fluid border-bottom py-2 bg-white">
+  <!-- Top Utility Header -->
+<div class="top-header sticky-top">
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center">
+
+      <!-- LEFT : Date & Time -->
+      <div id="dateTime" class="top-left"></div>
+
+      <!-- RIGHT : Font Size + Language -->
+      <div class="top-right d-flex align-items-center gap-3">
+
+        <a href="javascript:void(0)" class="skip-main" onclick="skipToMain()">
+      <i class="fa fa-arrow-down"></i> मुख्य सामग्री पर जाएँ
+    </a>
+        <!-- Font Size -->
+        <div class="font-controls">
+          <span onclick="changeFontSize(-2)">A-</span>
+          <span onclick="changeFontSize(0)">A</span>
+          <span onclick="changeFontSize(2)">A+</span>
+        </div>
+
+        <!-- Language -->
+        <div class="lang-switch">
+          <span onclick="setLanguage('hi')">हिंदी</span> |
+          <span onclick="setLanguage('en')">English</span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+ <div class="row align-items-center">
+
+  <!-- LEFT SIDE -->
+  <div class="col-lg-9 d-flex align-items-center gap-4">
+
+    <!-- Left Logo -->
+    <div class="me-3">
+      <img src="images/blogo.png" alt="Logo" width="90" height="90">
+    </div>
+
+    <!-- CM -->
+    <div class="text-center">
+      <img src="images/nitish-kumar.jpeg" width="100" height="100" class="rounded mb-2">
+      <div class="fw-bold" style="font-size:14px;" id="cmName">
+        श्री नीतीश कुमार
+      </div>
+      <div class="fw-semibold text-muted" style="font-size:12px;" id="cmPost">
+        माननीय मुख्यमंत्री
+      </div>
+    </div>
+
+    <!-- Title + Subtitle -->
+    <div class="me-auto text-center text-lg-start">
+      <h1 class="fw-bold site-title mb-1" id="siteTitle">
+        बिहार रोजगार सेतु
+      </h1>
+      <div class="text-muted site-subtitle" id="siteSubtitle">
+        निबंधन–प्रशिक्षण-प्रमाणीकरण-सत्यापन-नियोजन का एकीकृत मंच
+      </div>
+    </div>
+
+    <!-- Minister -->
+    <div class="text-center ms-3">
+      <img src="images/Minister.jpeg" width="100" height="100" class="rounded mb-2">
+      <div class="fw-bold" style="font-size:14px;" id="ministerName">
+        श्री संजय सिंह टाइगर
+      </div>
+      <div class="fw-semibold text-muted" style="font-size:12px;" id="ministerPost">
+        माननीय मंत्री
+      </div>
+    </div>
+
+    <!-- Right Logo -->
+    <div class="me-3">
+      <img src="images/employmtlogo.png" alt="Logo" width="90" height="90">
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="col-lg-3 text-end">
+
+    <!-- Top Links -->
+    <div class="top-links">
+      <a href="#" class="para-btn" id="homeText">Home</a>
+      <span class="v-divider"></span>
+      <a href="#" class="para-btn" id="signupText">Sign Up</a>
+    </div>
+
+    <hr class="my-1">
+
+    <!-- Contact -->
+    <div class="small text-muted" id="contactText">
+      📞 0612-000000 &nbsp;|&nbsp; ✉️ support.det@bihar.gov.in
+    </div>
+
+    <!-- Address -->
+    <div class="small text-muted mt-1" id="addressText"
+         style="text-align: justify; line-height:1.4;">
+      निदेशालय रोजगार एवं प्रशिक्षण, 6वीं मंजिल, 'ए' विंग,<br>
+      नियोजन भवन, इनकम टैक्स कार्यालय के पास,<br>
+      पटना – 800 001, बिहार, भारत
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ===== NAV BAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top"
+     style="background:#0b3c5d; top:0;">
+  <div class="container-fluid">
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+
+  <li class="nav-item dropdown me-3">
+    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" id="jobSeekerText">
+      रोज़गार की तलाश करने वालों के लिए
+    </a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#" id="jsRegister">पंजीकरण</a></li>
+      <li><a class="dropdown-item" href="#" id="jsLogin">लॉगिन</a></li>
+      <li><a class="dropdown-item" href="#" id="jsSearch">रोज़गार खोजें</a></li>
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown me-3">
+    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" id="employerText">
+      नियोक्ता
+    </a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#" id="empRegister">पंजीकरण</a></li>
+      <li><a class="dropdown-item" href="#" id="empLogin">लॉगिन</a></li>
+      <li><a class="dropdown-item" href="#" id="empSearch">उम्मीदवार खोजें</a></li>
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown me-3">
+    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" id="mediaText">
+      मीडिया
+    </a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#" id="photoGallery">फ़ोटो गैलरी</a></li>
+      <li><a class="dropdown-item" href="#" id="videoGallery">वीडियो गैलरी</a></li>
+      <li><a class="dropdown-item" href="#" id="pressRelease">प्रेस रिलीज़</a></li>
+    </ul>
+  </li>
+
+  <li class="nav-item me-3">
+    <a class="nav-link" href="#" id="loginText">लॉगिन</a>
+  </li>
+
+</ul>
+
+
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- ===== Image Slider ===== -->
+<div class="swiper">
+  <div class="swiper-wrapper" id="bannerSlider">
+    <!-- Images will be injected -->
+  </div>
+  <div class="swiper-pagination"></div>
+</div>
+
+
+<!-- ===== Overlay Boxes ===== -->
+<div class="container overlay-section">
+  <div class="row ">
+  
+    <!-- Job Seeker -->
+    <div class="col-md-3">
+  <div class="portal-box text-center">
+    <img src="images/jobseeker.png" style="width:60px;height:60px;margin-bottom:10px;">
+    <h6 class="fw-bold" style="font-size:17px;" id="box1Title">
+      रोज़गार की तलाश करने वालों के लिए
+    </h6>
+    <p style="font-size:10px;" id="box1Desc">
+      इस पोर्टल पर आप कहीं भी और कभी भी ऑनलाइन रजिस्टर कर सकते हैं, विभिन्न सरकारी और निजी नौकरियों के लिए आवेदन कर सकते हैं, और अपने आवेदन की स्थिति को ट्रैक कर सकते हैं।
+    </p>
+  </div>
+</div>
+
+<div class="col-md-3">
+  <div class="portal-box text-center">
+    <img src="images/11.png" style="width:60px;height:60px;margin-bottom:10px;">
+    <h6 class="fw-bold" style="font-size:20px;" id="box2Title">
+      नियोक्ता / प्लेसमेंट एजेंसी
+    </h6>
+    <p style="font-size:10px;" id="box2Desc">
+      नियोक्ता और प्लेसमेंट एजेंसियां इस पोर्टल का उपयोग कर लाखों योग्य उम्मीदवारों की जानकारी प्राप्त कर सकते हैं, नौकरियां पोस्ट कर सकते हैं और आसानी से उपयुक्त उम्मीदवारों को भर्ती कर सकते हैं।
+    </p>
+  </div>
+</div>
+
+<div class="col-md-3">
+  <div class="portal-box text-center">
+    <img src="images/8.png" style="width:60px;height:60px;margin-bottom:10px;">
+    <h6 class="fw-bold" style="font-size:18px;" id="box3Title">
+      नियोजन मेला
+    </h6>
+    <p style="font-size:10px;" id="box3Desc">
+      यह सेक्शन विभिन्न रोजगार मेलों और ड्राइव्स की जानकारी प्रदान करता है, जिसमें छात्र और रोज़गार चाहने वाले सीधे नियोक्ताओं से जुड़ सकते हैं और अपने करियर के अवसर बढ़ा सकते हैं।
+    </p>
+  </div>
+</div>
+
+<div class="col-md-3">
+  <div class="portal-box text-center">
+    <img src="images/employer.png" style="width:60px;height:60px;margin-bottom:10px;">
+    <h6 class="fw-bold" style="font-size:18px;" id="box4Title">
+      जॉब फेयर
+    </h6>
+    <p style="font-size:10px;" id="box4Desc">
+      आगामी जॉब फेयर और इवेंट्स की जानकारी यहाँ उपलब्ध है, जिससे उम्मीदवारों को समय पर सभी अवसरों की जानकारी मिलती है और वे अपनी योग्यताओं के अनुसार भाग ले सकते हैं।
+    </p>
+  </div>
+</div>
+
+  </div>
+</div>
+
+
+
+<!-- ===== Services ===== -->
+<div class="section">
+  <div class="container">
+    
+
+    <div class="row g-4">
+
+  <!-- Job Seeker -->
+  <!-- Job Seeker -->
+<div class="col-md-4">
+  <div class="portal-box h-100 text-center">
+
+    <img src="images/jobseeker.png"
+         alt="रोज़गार खोजने वाले"
+         style="width:150px;height:100px;object-fit:contain;"
+         class="mb-2">
+
+    <!-- Title -->
+    <h6 class="fw-bold text-primary mb-3" id="jobSeekerTitle">रोज़गार की तलाश करने वालों के लिए</h6>
+
+    <!-- Feature List -->
+    <div class="feature-list text-start small" id="jobSeekerFeatures">
+
+      <div class="feature-item">
+        <i class="fa fa-pen-to-square"></i>
+        कहीं से भी ऑनलाइन पंजीकरण
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-building-columns"></i>
+        निजी और सरकारी रोज़गार एक ही पोर्टल पर
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-people-group"></i>
+        रोज़गार मेले में भागीदारी
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-calendar-days"></i>
+        इवेंट में भागीदारी
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-toolbox"></i>
+        अध्ययन किट / टूल किट पंजीकरण
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-id-card"></i>
+        आईडी कार्ड निर्माण
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-file-arrow-up"></i>
+        ऑनलाइन आवेदन की सुविधा
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-envelope"></i>
+        ईमेल के माध्यम से रोज़गार सूचनाएँ
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-filter"></i>
+        उन्नत फ़िल्टर का उपयोग करके रोज़गार खोजें
+      </div>
+
+    </div>
+</div>
+
+</div>
+
+<!-- Employer / Placement Organization -->
+<div class="col-md-4">
+  <div class="portal-box h-100 text-center">
+
+    <img src="images/employer.png"
+         alt="नियोक्ता / प्लेसमेंट संगठन"
+         style="width:150px;height:100px;object-fit:contain;"
+         class="mb-2">
+
+    <!-- Title -->
+    <h6 class="fw-bold text-primary mb-3" id="employerTitle">नियोक्ता / प्लेसमेंट संगठन</h6>
+
+    <!-- Feature List -->
+    <div class="feature-list text-start small" id="employerFeatures">
+
+      <div class="feature-item">
+        <i class="fa fa-users"></i>
+        एक क्लिक में लाखों रोज़गार खोजने वाले
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-clock"></i>
+        रोज़गार अपलोड करने की 24×7 सुविधा
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-handshake"></i>
+        रोज़गार मेलों में भागीदारी
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-calendar-check"></i>
+        साक्षात्कार का निर्धारण
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-comments"></i>
+        रोज़गार मेले के साक्षात्कार में भागीदारी
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-list-check"></i>
+        उम्मीदवारों की शॉर्टलिस्टिंग
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-chart-line"></i>
+        रोज़गार प्रतिक्रिया ट्रैकिंग
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-gauge"></i>
+        नियोक्ता डैशबोर्ड
+      </div>
+
+    </div>
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+  <div class="portal-box h-100 text-center">
+
+    <img src="images/jobs.png"
+         alt="रोज़गार"
+         style="width:150px;height:100px;object-fit:contain;"
+         class="mb-2">
+
+    <!-- Title -->
+    <h6 class="fw-bold text-primary mb-3" id="jobsTitle">रोज़गार</h6>
+
+    <!-- Feature List -->
+    <div class="feature-list text-start small" id="jobsFeatures">
+
+      <div class="feature-item">
+        <i class="fa fa-location-dot"></i>
+        स्थान के अनुसार रोज़गार खोजें
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-indian-rupee-sign"></i>
+        वेतन के अनुसार रोज़गार खोजें
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-graduation-cap"></i>
+        शिक्षा के अनुसार रोज़गार खोजें
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-industry"></i>
+        सेक्टर के अनुसार रोज़गार खोजें
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-gears"></i>
+        कौशल के अनुसार रोज़गार खोजें
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-briefcase"></i>
+        पोस्ट के अनुसार रोज़गार खोजें
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-bell"></i>
+        नवीनतम रोज़गार सूची
+      </div>
+
+      <div class="feature-item">
+        <i class="fa fa-circle-check"></i>
+        सत्यापित रोज़गार के अवसर
+      </div>
+
+    </div>
+</div>
+</div>
+
+  </div>
+  </div>
+
+  <!-- Employer / Placement Organization -->
+  
+  <!-- Jobs -->
+
+</div>
+
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="section-title mb-0">Latest Updates</h4>
+
+      <!-- Search Box -->
+      <input type="text" id="searchInput" class="form-control w-50" placeholder="Find Jobs">
+    </div>
+
+    <!-- Nav Tabs -->
+    <ul class="nav nav-tabs mb-3" id="infoTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active"
+                id="jobs-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#jobsInfo"
+                type="button"
+                role="tab">
+          Jobs Posted
+        </button>
+      </li>
+
+      <li class="nav-item" role="presentation">
+        <button class="nav-link"
+                id="candidates-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#candidateInfo"
+                type="button"
+                role="tab">
+          Candidates Information
+        </button>
+      </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content border p-3 bg-white">
+
+      <!-- Jobs Posted -->
+      <div class="tab-pane fade show active" id="jobsInfo" role="tabpanel">
+        <div class="job-scroll-wrapper">
+          <div class="job-carousel">
+            <div class="job-track">
+
+              <div class="job-card">
+                <strong class="job-title">Computer Operator</strong>
+                <div class="job-meta">
+                  <span>ABC Pvt Ltd</span>
+                  <span>Patna</span>
+                </div>
+                <div class="job-meta">
+                  <span>12th / Diploma</span>
+                  <span>0–2 Yrs</span>
+                </div>
+                <div class="salary">₹12k–18k</div>
+              </div>
+
+              <div class="job-card">
+                <strong class="job-title">Electrician</strong>
+                <div class="job-meta">
+                  <span>PowerTech</span>
+                  <span>Gaya</span>
+                </div>
+                <div class="job-meta">
+                  <span>ITI</span>
+                  <span>1–3 Yrs</span>
+                </div>
+                <div class="salary">₹15k–22k</div>
+              </div>
+<div class="job-card">
+                <strong class="job-title">Computer Operator</strong>
+                <div class="job-meta">
+                  <span>ABC Pvt Ltd</span>
+                  <span>Patna</span>
+                </div>
+                <div class="job-meta">
+                  <span>12th / Diploma</span>
+                  <span>0–2 Yrs</span>
+                </div>
+                <div class="salary">₹12k–18k</div>
+              </div>
+
+              <div class="job-card">
+                <strong class="job-title">Electrician</strong>
+                <div class="job-meta">
+                  <span>PowerTech</span>
+                  <span>Gaya</span>
+                </div>
+                <div class="job-meta">
+                  <span>ITI</span>
+                  <span>1–3 Yrs</span>
+                </div>
+                <div class="salary">₹15k–22k</div>
+              </div>
+<div class="job-card">
+                <strong class="job-title">Computer Operator</strong>
+                <div class="job-meta">
+                  <span>ABC Pvt Ltd</span>
+                  <span>Patna</span>
+                </div>
+                <div class="job-meta">
+                  <span>12th / Diploma</span>
+                  <span>0–2 Yrs</span>
+                </div>
+                <div class="salary">₹12k–18k</div>
+              </div>
+
+              <div class="job-card">
+                <strong class="job-title">Electrician</strong>
+                <div class="job-meta">
+                  <span>PowerTech</span>
+                  <span>Gaya</span>
+                </div>
+                <div class="job-meta">
+                  <span>ITI</span>
+                  <span>1–3 Yrs</span>
+                </div>
+                <div class="salary">₹15k–22k</div>
+              </div>
+<div class="job-card">
+                <strong class="job-title">Computer Operator</strong>
+                <div class="job-meta">
+                  <span>ABC Pvt Ltd</span>
+                  <span>Patna</span>
+                </div>
+                <div class="job-meta">
+                  <span>12th / Diploma</span>
+                  <span>0–2 Yrs</span>
+                </div>
+                <div class="salary">₹12k–18k</div>
+              </div>
+
+              <div class="job-card">
+                <strong class="job-title">Electrician</strong>
+                <div class="job-meta">
+                  <span>PowerTech</span>
+                  <span>Gaya</span>
+                </div>
+                <div class="job-meta">
+                  <span>ITI</span>
+                  <span>1–3 Yrs</span>
+                </div>
+                <div class="salary">₹15k–22k</div>
+              </div>
+<div class="job-card">
+                <strong class="job-title">Computer Operator</strong>
+                <div class="job-meta">
+                  <span>ABC Pvt Ltd</span>
+                  <span>Patna</span>
+                </div>
+                <div class="job-meta">
+                  <span>12th / Diploma</span>
+                  <span>0–2 Yrs</span>
+                </div>
+                <div class="salary">₹12k–18k</div>
+              </div>
+
+              <div class="job-card">
+                <strong class="job-title">Electrician</strong>
+                <div class="job-meta">
+                  <span>PowerTech</span>
+                  <span>Gaya</span>
+                </div>
+                <div class="job-meta">
+                  <span>ITI</span>
+                  <span>1–3 Yrs</span>
+                </div>
+                <div class="salary">₹15k–22k</div>
+              </div>
+<div class="job-card">
+                <strong class="job-title">Computer Operator</strong>
+                <div class="job-meta">
+                  <span>ABC Pvt Ltd</span>
+                  <span>Patna</span>
+                </div>
+                <div class="job-meta">
+                  <span>12th / Diploma</span>
+                  <span>0–2 Yrs</span>
+                </div>
+                <div class="salary">₹12k–18k</div>
+              </div>
+
+              <div class="job-card">
+                <strong class="job-title">Electrician</strong>
+                <div class="job-meta">
+                  <span>PowerTech</span>
+                  <span>Gaya</span>
+                </div>
+                <div class="job-meta">
+                  <span>ITI</span>
+                  <span>1–3 Yrs</span>
+                </div>
+                <div class="salary">₹15k–22k</div>
+              </div>
+<div class="job-card">
+                <strong class="job-title">Computer Operator</strong>
+                <div class="job-meta">
+                  <span>ABC Pvt Ltd</span>
+                  <span>Patna</span>
+                </div>
+                <div class="job-meta">
+                  <span>12th / Diploma</span>
+                  <span>0–2 Yrs</span>
+                </div>
+                <div class="salary">₹12k–18k</div>
+              </div>
+
+              <div class="job-card">
+                <strong class="job-title">Electrician</strong>
+                <div class="job-meta">
+                  <span>PowerTech</span>
+                  <span>Gaya</span>
+                </div>
+                <div class="job-meta">
+                  <span>ITI</span>
+                  <span>1–3 Yrs</span>
+                </div>
+                <div class="salary">₹15k–22k</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidates Information -->
+      <div class="tab-pane fade" id="candidateInfo" role="tabpanel">
+        <div class="job-scroll-wrapper">
+          <div class="job-carousel">
+            <div class="job-track">
+
+                <div class="candidate-card">
+                <strong class="candidate-name">Ravi Kumar</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Patna</span>
+                  <span><i class="fa fa-user"></i> Age: 24</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> ITI Electrician</span>
+                  <span><i class="fa fa-briefcase"></i> 2 Yrs Exp</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> Manufacturing</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: Wiring, Safety</span>
+                </div>
+              </div>
+
+              <div class="candidate-card">
+                <strong class="candidate-name">Anita Singh</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Gaya</span>
+                  <span><i class="fa fa-user"></i> Age: 22</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> B.A</span>
+                  <span><i class="fa fa-briefcase"></i> Fresher</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> IT</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: MS Office</span>
+                </div>
+              </div>
+  <div class="candidate-card">
+                <strong class="candidate-name">Ravi Kumar</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Patna</span>
+                  <span><i class="fa fa-user"></i> Age: 24</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> ITI Electrician</span>
+                  <span><i class="fa fa-briefcase"></i> 2 Yrs Exp</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> Manufacturing</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: Wiring, Safety</span>
+                </div>
+              </div>
+
+              <div class="candidate-card">
+                <strong class="candidate-name">Anita Singh</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Gaya</span>
+                  <span><i class="fa fa-user"></i> Age: 22</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> B.A</span>
+                  <span><i class="fa fa-briefcase"></i> Fresher</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> IT</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: MS Office</span>
+                </div>
+              </div>
+  <div class="candidate-card">
+                <strong class="candidate-name">Ravi Kumar</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Patna</span>
+                  <span><i class="fa fa-user"></i> Age: 24</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> ITI Electrician</span>
+                  <span><i class="fa fa-briefcase"></i> 2 Yrs Exp</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> Manufacturing</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: Wiring, Safety</span>
+                </div>
+              </div>
+
+              <div class="candidate-card">
+                <strong class="candidate-name">Anita Singh</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Gaya</span>
+                  <span><i class="fa fa-user"></i> Age: 22</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> B.A</span>
+                  <span><i class="fa fa-briefcase"></i> Fresher</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> IT</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: MS Office</span>
+                </div>
+              </div>
+  <div class="candidate-card">
+                <strong class="candidate-name">Ravi Kumar</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Patna</span>
+                  <span><i class="fa fa-user"></i> Age: 24</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> ITI Electrician</span>
+                  <span><i class="fa fa-briefcase"></i> 2 Yrs Exp</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> Manufacturing</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: Wiring, Safety</span>
+                </div>
+              </div>
+
+              <div class="candidate-card">
+                <strong class="candidate-name">Anita Singh</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Gaya</span>
+                  <span><i class="fa fa-user"></i> Age: 22</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> B.A</span>
+                  <span><i class="fa fa-briefcase"></i> Fresher</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> IT</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: MS Office</span>
+                </div>
+              </div>
+  <div class="candidate-card">
+                <strong class="candidate-name">Ravi Kumar</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Patna</span>
+                  <span><i class="fa fa-user"></i> Age: 24</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> ITI Electrician</span>
+                  <span><i class="fa fa-briefcase"></i> 2 Yrs Exp</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> Manufacturing</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: Wiring, Safety</span>
+                </div>
+              </div>
+
+              <div class="candidate-card">
+                <strong class="candidate-name">Anita Singh</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Gaya</span>
+                  <span><i class="fa fa-user"></i> Age: 22</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> B.A</span>
+                  <span><i class="fa fa-briefcase"></i> Fresher</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> IT</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: MS Office</span>
+                </div>
+              </div>
+  <div class="candidate-card">
+                <strong class="candidate-name">Ravi Kumar</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Patna</span>
+                  <span><i class="fa fa-user"></i> Age: 24</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> ITI Electrician</span>
+                  <span><i class="fa fa-briefcase"></i> 2 Yrs Exp</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> Manufacturing</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: Wiring, Safety</span>
+                </div>
+              </div>
+
+              <div class="candidate-card">
+                <strong class="candidate-name">Anita Singh</strong>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-location-dot"></i> Gaya</span>
+                  <span><i class="fa fa-user"></i> Age: 22</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-graduation-cap"></i> B.A</span>
+                  <span><i class="fa fa-briefcase"></i> Fresher</span>
+                </div>
+                <div class="candidate-meta">
+                  <span><i class="fa fa-industry"></i> IT</span>
+                  <span><i class="fa fa-suitcase"></i> Skills: MS Office</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+<div class="section ">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-9">
+        <div class="row text-center g-4">
+
+          <!-- Job Seekers -->
+          <div class="col-md-3">
+            <div class="flip-counter">
+              <div class="flip-inner" data-target="12450">
+                <!-- Front -->
+                <div class="flip-front p-3 rounded shadow text-center">
+                  <div class="flip-bg" style="background-image: url('images/jobseeker.png');"></div>
+                  <div class="counter-label fw-bold">Job Seekers</div>
+                </div>
+                <!-- Back -->
+                <div class="flip-back p-3 rounded shadow text-center">
+                  <div class="flip-bg" style="background-image: url('images/jobseeker.png');"></div>
+                  <div class="counter-number fw-bold">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Employers & Placement -->
+          <div class="col-md-3">
+            <div class="flip-counter">
+              <div class="flip-inner" data-target="3200">
+                <!-- Front -->
+                <div class="flip-front p-3 rounded shadow text-center">
+                  <div class="flip-bg" style="background-image: url('images/employer.png');"></div>
+                  <div class="counter-label fw-bold">Employers & Placement</div>
+                </div>
+                <!-- Back -->
+                <div class="flip-back p-3 rounded shadow text-center">
+                  <div class="flip-bg" style="background-image: url('images/employer.png');"></div>
+                  <div class="counter-number fw-bold">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jobs Posted -->
+          <div class="col-md-3">
+            <div class="flip-counter">
+              <div class="flip-inner" data-target="5800">
+                <!-- Front -->
+                <div class="flip-front p-3 rounded shadow text-center">
+                  <div class="flip-bg" style="background-image: url('images/jobs.png');"></div>
+                  <div class="counter-label fw-bold">Jobs Posted</div>
+                </div>
+                <!-- Back -->
+                <div class="flip-back p-3 rounded shadow text-center">
+                  <div class="flip-bg" style="background-image: url('images/jobs.png');"></div>
+                  <div class="counter-number fw-bold">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jobs Given -->
+          <div class="col-md-3">
+            <div class="flip-counter">
+              <div class="flip-inner" data-target="4300">
+                <!-- Front -->
+                <div class="flip-front p-3 rounded shadow text-center">
+                  <div class="flip-bg" style="background-image: url('images/11.png');"></div>
+                  <div class="counter-label fw-bold">Jobs Given</div>
+                </div>
+                <!-- Back -->
+                <div class="flip-back p-3 rounded shadow text-center">
+                  <div class="flip-bg" style="background-image: url('images/11.png');"></div>
+                  <div class="counter-number fw-bold">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-md-3">
+  <div class="job-fair-listing p-3 rounded shadow bg-light">
+    <h5 class="fw-bold mb-3 text-center">Job Fair Listing</h5>
+
+    <div class="job-fair-scroll-wrapper">
+      <ul class="job-fair-list list-unstyled mb-0">
+
+        <li>
+          <strong>Govt ITI Recruitment</strong> - Patna <span class="text-muted small">03 Jan 2026</span>
+        </li>
+        <li>
+          <strong>Job Fair for Electricians</strong> - Gaya <span class="text-muted small">05 Jan 2026</span>
+        </li>
+        <li>
+          <strong>Government Apprenticeship</strong> - Muzaffarpur <span class="text-muted small">08 Jan 2026</span>
+        </li>
+        <li>
+          <strong>Job Fair – IT Sector</strong> - Patna <span class="text-muted small">10 Jan 2026</span>
+        </li>
+        <li>
+          <strong>Govt Data Entry Jobs</strong> - Bhagalpur <span class="text-muted small">12 Jan 2026</span>
+        </li>
+        <li>
+          <strong>Apprenticeship in Manufacturing</strong> - Gaya <span class="text-muted small">15 Jan 2026</span>
+        </li>
+        <li>
+          <strong>Job Fair – Health Sector</strong> - Patna <span class="text-muted small">18 Jan 2026</span>
+        </li>
+        <li>
+          <strong>Govt Office Jobs</strong> - Muzaffarpur <span class="text-muted small">20 Jan 2026</span>
+        </li>
+        <li>
+          <strong>Skill Development Fair</strong> - Bhagalpur <span class="text-muted small">22 Jan 2026</span>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    
+    
+
+    <div class="row">
+      
+      
+      <!-- MAP : col-9 -->
+      <div class="col-lg-9 col-md-8">
+        <h4 class="section-title mb-3 text-center">
+      Jobs Posted in Bihar Districts
+    </h4>
+        <div id="map" style="width:100%; height:450px;"></div>
+      </div>
+
+      <!-- SIDE CONTENT : col-3 -->
+      <div class="col-lg-3 col-md-4">
+  <div class="p-3 border rounded h-100 bg-light">
+
+    <h6 class="fw-bold mb-3">
+      <i class="fa fa-book me-1"></i> User Manual
+    </h6>
+
+    <ul class="list-unstyled small">
+      <li class="mb-2">
+        <i class="fa fa-user-plus text-primary me-1"></i>
+        Job Seeker Registration
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-building text-success me-1"></i>
+        Employer Registration
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-briefcase text-warning me-1"></i>
+        Placement Agency Guide
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-search text-info me-1"></i>
+        Job Search & Apply
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-calendar-check text-danger me-1"></i>
+        Job Fair & Events
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-user-plus text-primary me-1"></i>
+        Job Seeker Registration
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-building text-success me-1"></i>
+        Employer Registration
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-briefcase text-warning me-1"></i>
+        Placement Agency Guide
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-search text-info me-1"></i>
+        Job Search & Apply
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-calendar-check text-danger me-1"></i>
+        Job Fair & Events
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-user-plus text-primary me-1"></i>
+        Job Seeker Registration
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-building text-success me-1"></i>
+        Employer Registration
+      </li>
+      <li class="mb-2">
+        <i class="fa fa-briefcase text-warning me-1"></i>
+        Placement Agency Guide
+      </li>
+      
+    </ul>
+
+    <a href="user-manual.html" class="btn btn-primary btn-sm w-100 mt-2">
+      View Full Manual
+    </a>
+
+  </div>
+</div>
+
+
+    </div>
+
+  </div>
+</div>
+
+
+<div class="section">
+  <div class="container">
+
+   <div class="feedback-wrapper ">
+  <div class="row g-4">
+
+  <!-- LEFT SIDE -->
+  <div class="col-lg-6">
+    <h4 class="section-title mb-3" id="feedbackTitle">
+      प्रतिक्रिया / प्रश्न दर्ज करें
+    </h4>
+
+    <p class="text-muted small mb-4" id="feedbackDesc">
+      रोजगार, पोर्टल अथवा अन्य विषयों से संबंधित अपनी समस्या या सुझाव यहाँ साझा करें।
+    </p>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label" id="firstNameLabel">पहला नाम</label>
+        <input type="text" class="form-control" id="firstNameInput" placeholder="पहला नाम">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label" id="lastNameLabel">अंतिम नाम</label>
+        <input type="text" class="form-control" id="lastNameInput" placeholder="अंतिम नाम">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label" id="mobileLabel">मोबाइल नंबर</label>
+        <input type="tel" class="form-control" id="mobileInput" placeholder="मोबाइल नंबर">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label" id="emailLabel">ईमेल आईडी</label>
+        <input type="email" class="form-control" id="emailInput" placeholder="ईमेल आईडी">
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="col-lg-6">
+    <div class="card border-0 h-100">
+      <div class="card-body p-4">
+
+        <div class="mb-3">
+          <label class="form-label" id="subjectLabel">किस विषय से संबंधित</label>
+          <select class="form-select" id="subjectSelect">
+            <option selected disabled id="subjectOption">विषय चुनें</option>
+            <option id="jobOption">रोज़गार से संबंधित</option>
+            <option id="portalOption">पोर्टल से संबंधित</option>
+            <option id="loginIssueOption">पंजीकरण / लॉगिन समस्या</option>
+            <option id="technicalIssueOption">तकनीकी समस्या</option>
+            <option id="otherOption">अन्य</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" id="messageLabel">संदेश / प्रश्न</label>
+          <textarea class="form-control" rows="6" id="messageInput" placeholder="अपना संदेश या प्रश्न यहाँ लिखें"></textarea>
+        </div>
+
+        <div class="text-end">
+          <button type="submit" class="btn btn-primary px-4" id="submitBtn">
+            सबमिट करें
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+
+  </div>
+</div>
+
+
+
+  </div>
+</div>
+<footer id="footer" style="background-color: #0b3c5d;">
+  <div class="container ">
+    <div class="row">
+
+      <!-- About Us -->
+      <!-- Footer Registration Links -->
+<div class="col-md-2 mt-3">
+  <h5 id="registrationTitle" style="font-size: 12px; text-align:left; margin-left:8px;color: #ffffff;">पंजीकरण</h5>
+  <ul class="cusql">
+    <li>
+      <a class="nav-link" href="jobseeker-registration.html" style="font-size: 11px;" id="jobSeekerReg">
+        <i class="fa fa-user"></i> रोज़गार खोजने वाले पंजीकरण
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="employer-registration.html" style="font-size: 11px;" id="employerReg">
+        <i class="fa fa-building"></i> नियोक्ता पंजीकरण
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="placement-agency-registration.html" style="font-size: 11px;" id="placementReg">
+        <i class="fa fa-briefcase"></i> प्लेसमेंट एजेंसी पंजीकरण
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+      <!-- Quick Links -->
+      <div class="col-md-2 mt-3">
+        <h5 id="quickLinksTitle" style="font-size: 12px;text-align:left;margin-left:8px;color: #ffffff;">त्वरित लिंक</h5>
+        <ul class="cusql">
+          <li><a class="nav-link" href="https://dgt.gov.in/" style="font-size: 11px;" id="dgeLink"><i class="fa fa-angle-right"></i> DGE&T</a></li>
+          <li><a class="nav-link" href="https://state.bihar.gov.in/main/CitizenHome.html" style="font-size: 11px;" id="labourLink"><i class="fa fa-angle-right"></i> श्रम विभाग</a></li>
+          <li><a class="nav-link" href="https://state.bihar.gov.in/main/CitizenHome.html" style="font-size: 11px;" id="biharGovLink"><i class="fa fa-angle-right"></i> बिहार सरकार</a></li>
+          <li><a class="nav-link" href="https://www.skillindiadigital.gov.in/home" style="font-size: 11px;" id="sdihLink"><i class="fa fa-angle-right"></i> SDIH</a></li>
+          <li><a class="nav-link" href="media.html" style="font-size: 11px;" id="mediaLink"><i class="fa fa-angle-right"></i> मीडिया</a></li>
+          <li><a class="nav-link" style="font-size: 11px;" id="rtiLink"><i class="fa fa-angle-right"></i> RTI</a></li>
+          <li><a class="nav-link" style="font-size: 11px;" id="budgetLink"><i class="fa fa-angle-right"></i> बजट</a></li>
+          <li><a class="nav-link" href="tender.html" style="font-size: 11px;" id="tenderLink"><i class="fa fa-angle-right"></i> टेंडर</a></li>
+        </ul>
+      </div>
+
+      <!-- Map -->
+      <div class="col-md-4 mt-3">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d899.4548432592644!2d85.13003590877337!3d25.610917707940377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed59ab91197669%3A0xf1ff8efd8e2c6568!2sIncome%20tax!5e0!3m2!1sen!2sin!4v1718099421244!5m2!1sen!2sin" width="400" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <!-- Social Media & Address -->
+      <div class="col-md-3 mt-3" style="margin-left:50px;">
+  <!-- Social Media -->
+  <h5 id="socialMediaTitle" class="text-center" style="color: #ffffff;">सोशल मीडिया</h5>
+ <div class="social-links d-flex justify-content-center gap-3 mb-3">
+  <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+  <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+  <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+  <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+</div>
+
+
+
+  <!-- Address -->
+  
+
+</div>
+
+
+      <!-- Copyright -->
+      <div class="copyright p-2 footer text-end" style="color:#ffffff;">
+  <hr />
+  &copy; सामग्री प्रबंधित <strong><span>DET | Bihar</span></strong> द्वारा। 
+  डिजाइन और डेवलपमेंट: 
+  <a href="https://www.cms.co.in/" target="_blank" class="cms_name" style="color:orange;">CMS Computers Ltd</a>
+</div>
+
+
+    </div>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+<script>
+new Swiper('.swiper', {
+  loop: true,
+  pagination: { el: '.swiper-pagination' },
+  autoplay: { delay: 3000 }
+});
+</script>
+<script>
+  const slider = document.getElementById("bannerSlider");
+
+  for (let i = 0; i <= 3; i++) {
+    slider.innerHTML += `
+      <div class="swiper-slide">
+        <img src="images/${i}.png" alt="Banner ${i}">
+      </div>
+    `;
+  }
+
+  new Swiper('.swiper', {
+    loop: true,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true
+    }
+  });
+</script>
+<script>
+  const cards = document.querySelectorAll('.portal-box');
+
+ const colors = [
+  { bg: 'rgba(13, 110, 253, 0.8)', text: '#ffffff' },  // #0d6efd
+  { bg: 'rgba(25, 135, 84, 0.8)', text: '#ffffff' },   // #198754
+  { bg: 'rgba(102, 16, 242, 0.8)', text: '#ffffff' },  // #6610f2
+  { bg: 'rgba(253, 126, 14, 0.8)', text: '#ffffff' },  // #fd7e14
+  { bg: 'rgba(13, 202, 240, 0.8)', text: '#000000' },  // #0dcaf0
+  { bg: 'rgba(111, 66, 193, 0.8)', text: '#ffffff' }   // #6f42c1
+];
+
+
+  cards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      const random = colors[Math.floor(Math.random() * colors.length)];
+      card.style.backgroundColor = random.bg;
+      card.style.color = random.text;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.backgroundColor = '#ffffff';
+      card.style.color = '#000000';
+    });
+  });
+</script>
+<script>
+const searchInput = document.getElementById('searchInput');
+const tabs = document.querySelectorAll('#infoTabs button');
+
+let activeTab = 'jobsInfo'; // default
+
+// Update placeholder when tab changes
+tabs.forEach(tab => {
+  tab.addEventListener('shown.bs.tab', function(event){
+    activeTab = event.target.getAttribute('data-bs-target').replace('#','');
+    if(activeTab === 'jobsInfo') {
+      searchInput.placeholder = 'Find Jobs';
+    } else {
+      searchInput.placeholder = 'Find Candidates';
+    }
+
+    searchInput.value = '';
+    filterCards(''); // reset filter
+  });
+});
+
+// Filter cards as you type
+searchInput.addEventListener('input', function(){
+  const filter = this.value.toLowerCase();
+  filterCards(filter);
+});
+
+function filterCards(filter) {
+  const container = document.getElementById(activeTab);
+  const cards = container.querySelectorAll('.job-card, .candidate-card');
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    if(text.includes(filter)) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+<script>
+const flipCounters = document.querySelectorAll('.flip-counter');
+
+flipCounters.forEach(card => {
+  let counted = false;
+  card.addEventListener('mouseenter', () => {
+    if(counted) return;
+    counted = true;
+
+    const numberElem = card.querySelector('.counter-number');
+    const target = +card.querySelector('.flip-inner').dataset.target;
+    let count = 0;
+    const duration = 2000; // 2 seconds
+    const stepTime = Math.floor(duration / target);
+
+    const interval = setInterval(() => {
+      count += 1;
+      numberElem.innerText = count.toLocaleString();
+      if(count >= target) clearInterval(interval);
+    }, stepTime);
+  });
+});
+</script>
+
+
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+  const districts = [
+    { name: "Patna", coords: [25.5941, 85.1376], jobs: 1200 },
+    { name: "Gaya", coords: [24.795, 85.0], jobs: 950 },
+    { name: "Muzaffarpur", coords: [26.120, 85.390], jobs: 800 },
+    { name: "Bhagalpur", coords: [25.250, 87.000], jobs: 600 },
+    { name: "Purnea", coords: [25.780, 87.470], jobs: 450 },
+    { name: "Darbhanga", coords: [26.160, 85.900], jobs: 700 },
+    { name: "Siwan", coords: [26.220, 84.350], jobs: 500 },
+    { name: "Buxar", coords: [25.566, 83.967], jobs: 300 }
+  ];
+
+  const map = L.map('map').setView([26.0, 85.5], 7);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  function getRadius(jobs) {
+    return Math.sqrt(jobs) * 0.5;
+  }
+
+  districts.forEach(district => {
+    const marker = L.circleMarker(district.coords, {
+      radius: getRadius(district.jobs),
+      color: '#007bff',
+      fillColor: '#007bff',
+      fillOpacity: 0.5,
+      weight: 1
+    }).addTo(map);
+
+    // Bind popup
+    marker.bindPopup(`<b>${district.name}</b><br>Jobs Posted: ${district.jobs}`);
+
+    // Show popup on hover
+    marker.on('mouseover', function() {
+      this.openPopup();
+    });
+    marker.on('mouseout', function() {
+      this.closePopup();
+    });
+  });
+
+  const bounds = L.latLngBounds(districts.map(d => d.coords));
+  map.fitBounds(bounds, { padding: [50, 50] });
+</script>
+
+<script>
+let currentLang = 'hi'; // default Hindi
+
+function updateDateTime() {
+  const now = new Date();
+
+  const options = {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  };
+
+  const locale = currentLang === 'en' ? 'en-IN' : 'hi-IN';
+
+  document.getElementById("dateTime").innerText =
+    now.toLocaleDateString(locale, options);
+}
+
+setInterval(updateDateTime, 1000);
+updateDateTime();
+
+/* FONT SIZE */
+let baseFontSize = 16;
+function changeFontSize(change) {
+  if (change === 0) baseFontSize = 16;
+  else baseFontSize += change;
+
+  document.documentElement.style.fontSize = baseFontSize + "px";
+}
+
+
+</script>
+<script>
+function setLanguage(lang) {
+
+  const jobSeekerTitle = document.getElementById("jobSeekerTitle");
+  const jobSeekerFeatures = document.getElementById("jobSeekerFeatures");
+const employerTitle = document.getElementById("employerTitle");
+  const employerFeatures = document.getElementById("employerFeatures");
+   const jobsTitle = document.getElementById("jobsTitle");
+  const jobsFeatures = document.getElementById("jobsFeatures");
+
+  const feedbackTitle = document.getElementById("feedbackTitle");
+  const feedbackDesc = document.getElementById("feedbackDesc");
+  const firstNameLabel = document.getElementById("firstNameLabel");
+  const lastNameLabel = document.getElementById("lastNameLabel");
+  const mobileLabel = document.getElementById("mobileLabel");
+  const emailLabel = document.getElementById("emailLabel");
+  const firstNameInput = document.getElementById("firstNameInput");
+  const lastNameInput = document.getElementById("lastNameInput");
+  const mobileInput = document.getElementById("mobileInput");
+  const emailInput = document.getElementById("emailInput");
+  const subjectLabel = document.getElementById("subjectLabel");
+  const subjectOption = document.getElementById("subjectOption");
+  const jobOption = document.getElementById("jobOption");
+  const portalOption = document.getElementById("portalOption");
+  const loginIssueOption = document.getElementById("loginIssueOption");
+  const technicalIssueOption = document.getElementById("technicalIssueOption");
+  const otherOption = document.getElementById("otherOption");
+  const messageLabel = document.getElementById("messageLabel");
+  const messageInput = document.getElementById("messageInput");
+  const submitBtn = document.getElementById("submitBtn");
+
+  const aboutUsTitle = document.getElementById("aboutUsTitle");
+  const aboutBSOPB = document.getElementById("aboutBSOPB");
+  const quickLinksTitle = document.getElementById("quickLinksTitle");
+  const dgeLink = document.getElementById("dgeLink");
+  const labourLink = document.getElementById("labourLink");
+  const biharGovLink = document.getElementById("biharGovLink");
+  const sdihLink = document.getElementById("sdihLink");
+  const mediaLink = document.getElementById("mediaLink");
+  const rtiLink = document.getElementById("rtiLink");
+  const budgetLink = document.getElementById("budgetLink");
+  const tenderLink = document.getElementById("tenderLink");
+  const socialMediaTitle = document.getElementById("socialMediaTitle");
+  const ourAddressTitle = document.getElementById("ourAddressTitle");
+  const addressText = document.getElementById("addressText");
+  const contactText = document.getElementById("contactText");
+
+  if (lang === 'en') {
+
+    siteTitle.innerText = "Bihar Rojgar Setu";
+    siteSubtitle.innerText =
+      "A unified integrated platform for Registration, Training, Certification, Verification, and Placement";
+
+    cmName.innerText = "Shri Nitish Kumar";
+    cmPost.innerText = "Honourable Chief Minister";
+
+    ministerName.innerText = "Shri Sanjay Singh Tiger";
+    ministerPost.innerText = "Honourable Minister";
+
+    homeText.innerText = "Home";
+    signupText.innerText = "Sign Up";
+
+    // 🔹 NAVBAR (ENGLISH)
+    jobSeekerText.innerText = "Job Seekers";
+    jsRegister.innerText = "Registration";
+    jsLogin.innerText = "Login";
+    jsSearch.innerText = "Search Jobs";
+
+    employerText.innerText = "Employer";
+    empRegister.innerText = "Registration";
+    empLogin.innerText = "Login";
+    empSearch.innerText = "Find Candidates";
+
+    mediaText.innerText = "Media";
+    photoGallery.innerText = "Photo Gallery";
+    videoGallery.innerText = "Video Gallery";
+    pressRelease.innerText = "Press Release";
+
+    loginText.innerText = "Login";
+
+    addressText.innerHTML =
+      "Directorate of Employment and Training,<br>" +
+      "6th Floor, 'A' Wing, Niyojan Bhawan,<br>" +
+      "Near Income Tax Office,<br>" +
+      "Patna – 800 001, Bihar, India";
+
+       box1Title.innerText = "For Job Seekers";
+  box1Desc.innerText =
+    "On this portal, you can register online anytime, apply for various government and private jobs, and track your application status.";
+
+  box2Title.innerText = "Employer / Placement Agency";
+  box2Desc.innerText =
+    "Employers and placement agencies can access millions of skilled candidates, post job vacancies, and easily recruit suitable candidates.";
+
+  box3Title.innerText = "Employment Fair";
+  box3Desc.innerText =
+    "This section provides information about various employment fairs and recruitment drives where candidates can directly connect with employers.";
+
+  box4Title.innerText = "Job Fair";
+  box4Desc.innerText =
+    "Information about upcoming job fairs and events is available here, helping candidates participate according to their qualifications.";
+
+    jobSeekerTitle.innerText = "For Job Seekers";
+    jobSeekerFeatures.innerHTML = `
+      <div class="feature-item"><i class="fa fa-pen-to-square"></i> Online registration from anywhere</div>
+      <div class="feature-item"><i class="fa fa-building-columns"></i> Government and private jobs on a single portal</div>
+      <div class="feature-item"><i class="fa fa-people-group"></i> Participation in job fairs</div>
+      <div class="feature-item"><i class="fa fa-calendar-days"></i> Participation in events</div>
+      <div class="feature-item"><i class="fa fa-toolbox"></i> Registration for study kits / tool kits</div>
+      <div class="feature-item"><i class="fa fa-id-card"></i> ID card creation</div>
+      <div class="feature-item"><i class="fa fa-file-arrow-up"></i> Online application facility</div>
+      <div class="feature-item"><i class="fa fa-envelope"></i> Job notifications via email</div>
+      <div class="feature-item"><i class="fa fa-filter"></i> Search jobs using advanced filters</div>
+    `;
+
+    employerTitle.innerText = "Employer / Placement Agency";
+    employerFeatures.innerHTML = `
+      <div class="feature-item"><i class="fa fa-users"></i> Millions of job seekers at a click</div>
+      <div class="feature-item"><i class="fa fa-clock"></i> 24×7 facility to upload jobs</div>
+      <div class="feature-item"><i class="fa fa-handshake"></i> Participation in job fairs</div>
+      <div class="feature-item"><i class="fa fa-calendar-check"></i> Schedule interviews</div>
+      <div class="feature-item"><i class="fa fa-comments"></i> Participate in job fair interviews</div>
+      <div class="feature-item"><i class="fa fa-list-check"></i> Shortlist candidates</div>
+      <div class="feature-item"><i class="fa fa-chart-line"></i> Track job responses</div>
+      <div class="feature-item"><i class="fa fa-gauge"></i> Employer dashboard</div>
+    `;
+
+    jobsTitle.innerText = "Jobs";
+    jobsFeatures.innerHTML = `
+      <div class="feature-item"><i class="fa fa-location-dot"></i> Search jobs by location</div>
+      <div class="feature-item"><i class="fa fa-indian-rupee-sign"></i> Search jobs by salary</div>
+      <div class="feature-item"><i class="fa fa-graduation-cap"></i> Search jobs by education</div>
+      <div class="feature-item"><i class="fa fa-industry"></i> Search jobs by sector</div>
+      <div class="feature-item"><i class="fa fa-gears"></i> Search jobs by skills</div>
+      <div class="feature-item"><i class="fa fa-briefcase"></i> Search jobs by post</div>
+      <div class="feature-item"><i class="fa fa-bell"></i> Latest job listings</div>
+      <div class="feature-item"><i class="fa fa-circle-check"></i> Verified job opportunities</div>
+    `;
+feedbackTitle.innerText = "Submit Feedback / Query";
+    feedbackDesc.innerText = "Share your issues or suggestions related to employment, portal, or other topics here.";
+
+    firstNameLabel.innerText = "First Name";
+    firstNameInput.placeholder = "First Name";
+    lastNameLabel.innerText = "Last Name";
+    lastNameInput.placeholder = "Last Name";
+    mobileLabel.innerText = "Mobile Number";
+    mobileInput.placeholder = "Mobile Number";
+    emailLabel.innerText = "Email ID";
+    emailInput.placeholder = "Email ID";
+
+    subjectLabel.innerText = "Related to";
+    subjectOption.innerText = "Select Subject";
+    jobOption.innerText = "Job Related";
+    portalOption.innerText = "Portal Related";
+    loginIssueOption.innerText = "Registration / Login Issue";
+    technicalIssueOption.innerText = "Technical Issue";
+    otherOption.innerText = "Other";
+
+    messageLabel.innerText = "Message / Query";
+    messageInput.placeholder = "Write your message or query here";
+
+    submitBtn.innerText = "Submit";
+    
+ aboutUsTitle.innerText = "About Us";
+    aboutBSOPB.innerText = "About BSOPB";
+
+    quickLinksTitle.innerText = "Quick Links";
+    dgeLink.innerText = "DGE&T";
+    labourLink.innerText = "Labour Department";
+    biharGovLink.innerText = "Bihar Government";
+    sdihLink.innerText = "SDIH";
+    mediaLink.innerText = "Media";
+    rtiLink.innerText = "RTI";
+    budgetLink.innerText = "Budget";
+    tenderLink.innerText = "Tender";
+
+    socialMediaTitle.innerText = "Social Media";
+    ourAddressTitle.innerText = "OUR ADDRESS";
+    addressText.innerHTML = "Bihar State Overseas Placement Bureau <br>Labour Resources Department<br>6th Floor “A” Block, Niyojan Bhawan,<br>Near Income Tax Golamber, Bailey Road,<br>Patna- 800001, Bihar";
+    contactText.innerHTML = "Contact No:- 9470255809<br> Email Id - bsobpl12345@gmail.com";
+  
+  document.getElementById("registrationTitle").innerText = "Registration";
+    document.getElementById("jobSeekerReg").innerHTML = '<i class="fa fa-user"></i> Job Seeker Registration';
+    document.getElementById("employerReg").innerHTML = '<i class="fa fa-building"></i> Employer Registration';
+    document.getElementById("placementReg").innerHTML = '<i class="fa fa-briefcase"></i> Placement Agency Registration';
+
+  } else {
+
+    siteTitle.innerText = "बिहार रोजगार सेतु";
+    siteSubtitle.innerText =
+      "निबंधन–प्रशिक्षण-प्रमाणीकरण-सत्यापन-नियोजन का एकीकृत मंच";
+
+    cmName.innerText = "श्री नीतीश कुमार";
+    cmPost.innerText = "माननीय मुख्यमंत्री";
+
+    ministerName.innerText = "श्री संजय सिंह टाइगर";
+    ministerPost.innerText = "माननीय मंत्री";
+
+    homeText.innerText = "होम";
+    signupText.innerText = "साइन अप";
+
+    // 🔹 NAVBAR (HINDI)
+    jobSeekerText.innerText = "रोज़गार की तलाश करने वालों के लिए";
+    jsRegister.innerText = "पंजीकरण";
+    jsLogin.innerText = "लॉगिन";
+    jsSearch.innerText = "रोज़गार खोजें";
+
+    employerText.innerText = "नियोक्ता";
+    empRegister.innerText = "पंजीकरण";
+    empLogin.innerText = "लॉगिन";
+    empSearch.innerText = "उम्मीदवार खोजें";
+
+    mediaText.innerText = "मीडिया";
+    photoGallery.innerText = "फ़ोटो गैलरी";
+    videoGallery.innerText = "वीडियो गैलरी";
+    pressRelease.innerText = "प्रेस रिलीज़";
+
+    loginText.innerText = "लॉगिन";
+
+    addressText.innerHTML =
+      "निदेशालय रोजगार एवं प्रशिक्षण, 6वीं मंजिल, 'ए' विंग,<br>" +
+      "नियोजन भवन, इनकम टैक्स कार्यालय के पास,<br>" +
+      "पटना – 800 001, बिहार, भारत";
+
+      box1Title.innerText = "रोज़गार की तलाश करने वालों के लिए";
+  box1Desc.innerText =
+    "इस पोर्टल पर आप कहीं भी और कभी भी ऑनलाइन रजिस्टर कर सकते हैं, विभिन्न सरकारी और निजी नौकरियों के लिए आवेदन कर सकते हैं, और अपने आवेदन की स्थिति को ट्रैक कर सकते हैं।";
+
+  box2Title.innerText = "नियोक्ता / प्लेसमेंट एजेंसी";
+  box2Desc.innerText =
+    "नियोक्ता और प्लेसमेंट एजेंसियां इस पोर्टल का उपयोग कर लाखों योग्य उम्मीदवारों की जानकारी प्राप्त कर सकते हैं, नौकरियां पोस्ट कर सकते हैं और आसानी से उपयुक्त उम्मीदवारों को भर्ती कर सकते हैं।";
+
+  box3Title.innerText = "नियोजन मेला";
+  box3Desc.innerText =
+    "यह सेक्शन विभिन्न रोजगार मेलों और ड्राइव्स की जानकारी प्रदान करता है, जिसमें छात्र और रोज़गार चाहने वाले सीधे नियोक्ताओं से जुड़ सकते हैं और अपने करियर के अवसर बढ़ा सकते हैं।";
+
+  box4Title.innerText = "जॉब फेयर";
+  box4Desc.innerText =
+    "आगामी जॉब फेयर और इवेंट्स की जानकारी यहाँ उपलब्ध है, जिससे उम्मीदवारों को समय पर सभी अवसरों की जानकारी मिलती है और वे अपनी योग्यताओं के अनुसार भाग ले सकते हैं।";
+
+    jobSeekerTitle.innerText = "रोज़गार की तलाश करने वालों के लिए";
+    jobSeekerFeatures.innerHTML = `
+      <div class="feature-item"><i class="fa fa-pen-to-square"></i> कहीं से भी ऑनलाइन पंजीकरण</div>
+      <div class="feature-item"><i class="fa fa-building-columns"></i> निजी और सरकारी रोज़गार एक ही पोर्टल पर</div>
+      <div class="feature-item"><i class="fa fa-people-group"></i> रोज़गार मेले में भागीदारी</div>
+      <div class="feature-item"><i class="fa fa-calendar-days"></i> इवेंट में भागीदारी</div>
+      <div class="feature-item"><i class="fa fa-toolbox"></i> अध्ययन किट / टूल किट पंजीकरण</div>
+      <div class="feature-item"><i class="fa fa-id-card"></i> आईडी कार्ड निर्माण</div>
+      <div class="feature-item"><i class="fa fa-file-arrow-up"></i> ऑनलाइन आवेदन की सुविधा</div>
+      <div class="feature-item"><i class="fa fa-envelope"></i> ईमेल के माध्यम से रोज़गार सूचनाएँ</div>
+      <div class="feature-item"><i class="fa fa-filter"></i> उन्नत फ़िल्टर का उपयोग करके रोज़गार खोजें</div>
+    `;
+
+     employerTitle.innerText = "नियोक्ता / प्लेसमेंट संगठन";
+    employerFeatures.innerHTML = `
+      <div class="feature-item"><i class="fa fa-users"></i> एक क्लिक में लाखों रोज़गार खोजने वाले</div>
+      <div class="feature-item"><i class="fa fa-clock"></i> रोज़गार अपलोड करने की 24×7 सुविधा</div>
+      <div class="feature-item"><i class="fa fa-handshake"></i> रोज़गार मेलों में भागीदारी</div>
+      <div class="feature-item"><i class="fa fa-calendar-check"></i> साक्षात्कार का निर्धारण</div>
+      <div class="feature-item"><i class="fa fa-comments"></i> रोज़गार मेले के साक्षात्कार में भागीदारी</div>
+      <div class="feature-item"><i class="fa fa-list-check"></i> उम्मीदवारों की शॉर्टलिस्टिंग</div>
+      <div class="feature-item"><i class="fa fa-chart-line"></i> रोज़गार प्रतिक्रिया ट्रैकिंग</div>
+      <div class="feature-item"><i class="fa fa-gauge"></i> नियोक्ता डैशबोर्ड</div>
+    `;
+
+     jobsTitle.innerText = "रोज़गार";
+    jobsFeatures.innerHTML = `
+      <div class="feature-item"><i class="fa fa-location-dot"></i> स्थान के अनुसार रोज़गार खोजें</div>
+      <div class="feature-item"><i class="fa fa-indian-rupee-sign"></i> वेतन के अनुसार रोज़गार खोजें</div>
+      <div class="feature-item"><i class="fa fa-graduation-cap"></i> शिक्षा के अनुसार रोज़गार खोजें</div>
+      <div class="feature-item"><i class="fa fa-industry"></i> सेक्टर के अनुसार रोज़गार खोजें</div>
+      <div class="feature-item"><i class="fa fa-gears"></i> कौशल के अनुसार रोज़गार खोजें</div>
+      <div class="feature-item"><i class="fa fa-briefcase"></i> पोस्ट के अनुसार रोज़गार खोजें</div>
+      <div class="feature-item"><i class="fa fa-bell"></i> नवीनतम रोज़गार सूची</div>
+      <div class="feature-item"><i class="fa fa-circle-check"></i> सत्यापित रोज़गार के अवसर</div>
+    `;
+
+     feedbackTitle.innerText = "प्रतिक्रिया / प्रश्न दर्ज करें";
+    feedbackDesc.innerText = "रोजगार, पोर्टल अथवा अन्य विषयों से संबंधित अपनी समस्या या सुझाव यहाँ साझा करें।";
+
+    firstNameLabel.innerText = "पहला नाम";
+    firstNameInput.placeholder = "पहला नाम";
+    lastNameLabel.innerText = "अंतिम नाम";
+    lastNameInput.placeholder = "अंतिम नाम";
+    mobileLabel.innerText = "मोबाइल नंबर";
+    mobileInput.placeholder = "मोबाइल नंबर";
+    emailLabel.innerText = "ईमेल आईडी";
+    emailInput.placeholder = "ईमेल आईडी";
+
+    subjectLabel.innerText = "किस विषय से संबंधित";
+    subjectOption.innerText = "विषय चुनें";
+    jobOption.innerText = "रोज़गार से संबंधित";
+    portalOption.innerText = "पोर्टल से संबंधित";
+    loginIssueOption.innerText = "पंजीकरण / लॉगिन समस्या";
+    technicalIssueOption.innerText = "तकनीकी समस्या";
+    otherOption.innerText = "अन्य";
+
+    messageLabel.innerText = "संदेश / प्रश्न";
+    messageInput.placeholder = "अपना संदेश या प्रश्न यहाँ लिखें";
+
+    submitBtn.innerText = "सबमिट करें";
+    aboutUsTitle.innerText = "हमारे बारे में";
+    aboutBSOPB.innerText = "BSOPB के बारे में";
+
+    quickLinksTitle.innerText = "त्वरित लिंक";
+    dgeLink.innerText = "DGE&T";
+    labourLink.innerText = "श्रम विभाग";
+    biharGovLink.innerText = "बिहार सरकार";
+    sdihLink.innerText = "SDIH";
+    mediaLink.innerText = "मीडिया";
+    rtiLink.innerText = "RTI";
+    budgetLink.innerText = "बजट";
+    tenderLink.innerText = "टेंडर";
+
+    socialMediaTitle.innerText = "सोशल मीडिया";
+    ourAddressTitle.innerText = "हमारा पता";
+    addressText.innerHTML = "बिहार स्टेट ओवरसीज़ प्लेसमेंट ब्यूरो <br>श्रम संसाधन विभाग<br>6वीं मंजिल “A” ब्लॉक, नियोजन भवन,<br>इनकम टैक्स गोलंबर, बेले रोड,<br>पटना- 800001, बिहार";
+    contactText.innerHTML = "संपर्क नंबर:- 9470255809<br> ईमेल आईडी - bsobpl12345@gmail.com";
+ 
+
+     document.getElementById("registrationTitle").innerText = "पंजीकरण";
+    document.getElementById("jobSeekerReg").innerHTML = '<i class="fa fa-user"></i> रोज़गार खोजने वाले पंजीकरण';
+    document.getElementById("employerReg").innerHTML = '<i class="fa fa-building"></i> नियोक्ता पंजीकरण';
+    document.getElementById("placementReg").innerHTML = '<i class="fa fa-briefcase"></i> प्लेसमेंट एजेंसी पंजीकरण';
+
+  }
+}
+</script>
+<script>
+  function skipToMain() {
+    window.scrollTo({
+      top: 700,
+      behavior: 'smooth'
+    });
+  }
+</script>
+
+
+
+</body>
+</html>
